@@ -1,0 +1,14 @@
+# Versão 2.0 (corrigida)
+
+Build web da versão 2.0 do app, tirado do APK instalado no celular (`io.ionic.starter`, versionName 2.0, 20/02/2026).
+O código-fonte TypeScript dessa versão não estava no repositório; aqui está só o build compilado.
+
+## Correção aplicada
+
+Na aba **Nota**, o botão "Adicionar" em "Serviços a Executar" não abria o formulário.
+O template testava `mostrarFormServico && !servicoEmEdicao`, mas `servicoEmEdicao` vale `-1` quando
+nada está em edição, e `!(-1)` é `false`. Corrigido para `servicoEmEdicao < 0` em `www/8199.*.js`.
+
+## Rodar
+
+    npx serve -s versao-2.0/www -l 4200
