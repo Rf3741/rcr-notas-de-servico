@@ -22,3 +22,11 @@ O texto sai no PDF logo abaixo da Forma de Pagamento, tanto no PDF do navegador 
 
 `formatarData` fazia `new Date("2026-12-16")`, que o JS lê como meia-noite UTC; no fuso de Brasília isso vira 15/12.
 Agora datas no formato `AAAA-MM-DD` são montadas direto como `DD/MM/AAAA`, sem passar por fuso.
+
+## Datas em dd/mm/aaaa e número da nota numa linha
+
+- Os campos Entrada/Retirada deixaram de ser `type="date"` (que segue o idioma do navegador e aparecia como mm/dd/aaaa)
+  e viraram texto com máscara: digitando só números (16122026) as barras entram sozinhas (16/12/2026).
+- Notas novas já começam com a data de hoje em dd/mm/aaaa (antes usava `toISOString`, em UTC, que depois das 21h dava o dia seguinte).
+- Notas antigas com data AAAA-MM-DD são convertidas ao carregar.
+- No PDF, o "Nº" da nota não quebra mais em duas linhas.
