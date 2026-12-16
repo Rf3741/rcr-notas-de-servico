@@ -12,3 +12,8 @@ nada está em edição, e `!(-1)` é `false`. Corrigido para `servicoEmEdicao < 
 ## Rodar
 
     npx serve -s versao-2.0/www -l 4200
+
+## Campo de Observações
+
+Novo card "Observações" na aba Nota, depois da Forma de Pagamento (campo `observacoes` no formulário e na nota).
+O texto sai no PDF logo abaixo da Forma de Pagamento, tanto no PDF do navegador (pdfmake) quanto no do celular (pdf-lib).
