@@ -17,3 +17,8 @@ nada está em edição, e `!(-1)` é `false`. Corrigido para `servicoEmEdicao < 
 
 Novo card "Observações" na aba Nota, depois da Forma de Pagamento (campo `observacoes` no formulário e na nota).
 O texto sai no PDF logo abaixo da Forma de Pagamento, tanto no PDF do navegador (pdfmake) quanto no do celular (pdf-lib).
+
+## Data com um dia a menos no PDF
+
+`formatarData` fazia `new Date("2026-12-16")`, que o JS lê como meia-noite UTC; no fuso de Brasília isso vira 15/12.
+Agora datas no formato `AAAA-MM-DD` são montadas direto como `DD/MM/AAAA`, sem passar por fuso.
